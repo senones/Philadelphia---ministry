@@ -17420,16 +17420,6 @@
               "hint": "Den Link der eigenen Kampagne aus Donorbox kopieren. Ohne Kampagnenlink werden nur die Bankverbindungen angezeigt. Keine fremde Kampagne und keinen HTML-Code eintragen."
             },
             {
-              "name": "formHeight",
-              "label": "Formularhöhe",
-              "widget": "number",
-              "default": 1000,
-              "value_type": "int",
-              "min": 700,
-              "max": 1800,
-              "hint": "Bei Bedarf die Höhe des eingebetteten Formulars anpassen. Donorbox passt sie zusätzlich automatisch an."
-            },
-            {
               "name": "recipientNote",
               "label": "Hinweis zum Spendenempfänger",
               "widget": "object",

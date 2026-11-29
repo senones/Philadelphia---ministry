@@ -22,7 +22,9 @@
 .donation-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 22px; }
 .donation-actions .button { max-width: 100%; font-size: 13px; padding: 12px 16px; text-align: start; }
 .donation-actions .text-link { font-size: 13px; }
-.donation-form { display: block; width: 100%; max-width: 500px; min-width: 0; border: 0; margin-inline: auto; background: #fff; }
+.donation-widget { display: flex; justify-content: center; min-width: 0; background: #fff; }
+.donation-widget dbox-widget { display: block; width: 100%; min-width: 0; min-inline-size: 0; min-height: 500px; max-inline-size: 425px; }
+.donation-widget-error { padding: 0 24px 24px; font-size: 14px; line-height: 1.7; }
 .donation-receipt-note { margin-top: 22px; font-size: 13px; color: var(--muted-ink); }
 .donation-legacy-link { justify-self: start; align-self: start; }
 @media (max-width: 380px) { .donation-bank-list, .donation-online-intro { padding: 18px; } .donation-options h3 { font-size: 19px; } }

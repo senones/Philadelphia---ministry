@@ -127,7 +127,6 @@ collections.push({ name: 'donations', label: 'Spenden & Bankverbindungen', forma
       pattern: ['^(https://(www\\.)?donorbox\\.org/(embed/)?[a-z0-9][a-z0-9_-]{0,149}/?(\\?[^\\s]*)?)?$', 'Bitte einen Donorbox-Kampagnenlink verwenden, z. B. https://donorbox.org/eure-kampagne.'],
       hint: 'Den Link der eigenen Kampagne aus Donorbox kopieren. Ohne Kampagnenlink werden nur die Bankverbindungen angezeigt. Keine fremde Kampagne und keinen HTML-Code eintragen.',
     },
-    field('formHeight', 'Formularhöhe', 'number', { default: 1000, value_type: 'int', min: 700, max: 1800, hint: 'Bei Bedarf die Höhe des eingebetteten Formulars anpassen. Donorbox passt sie zusätzlich automatisch an.' }),
     translatedOptional('recipientNote', 'Hinweis zum Spendenempfänger', 'Hier kann erklärt werden, welche Organisation die Spenden für Philadelphia entgegennimmt. Nur bestätigte Angaben eintragen.'),
     field('bankAccounts', 'Bankverbindungen', 'list', { default: [], required: false, collapsed: true, label_singular: 'Bankverbindung', summary: '{{fields.accountHolder}} · {{fields.bankName}}',
       hint: 'Nur Konten hinzufügen, die der Spendenempfänger für die Veröffentlichung bestätigt hat. Die Angaben erscheinen in allen vier Sprachen.',

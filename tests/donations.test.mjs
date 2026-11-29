@@ -10,8 +10,9 @@ test('only a Donorbox campaign can become an embedded payment destination', () =
 test('both campaign and copied embed links resolve to the same safe destination', () => {
   assert.deepEqual(donorboxLinks('https://donorbox.org/example-campaign?amount=50&utm_source=test', 'de'), donorboxLinks('https://www.donorbox.org/embed/example-campaign', 'de'));
   assert.equal(donorboxLinks('https://donorbox.org/example-campaign','de').embed, 'https://donorbox.org/embed/example-campaign?language=de');
+  assert.equal(donorboxLinks('https://donorbox.org/philadelphia?amount=50','de').campaignId, 'philadelphia');
 });
-test('Greek and Arabic pages explicitly use the supported English form language', () => {
+test('Greek and Arabic fallback links request the supported English language', () => {
   for (const locale of ['el','ar','en']) assert.equal(donorboxLinks('https://donorbox.org/example-campaign',locale).language,'en');
 });
 test('an empty campaign does not create a payment URL', () => {

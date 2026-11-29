@@ -9,6 +9,7 @@ export function donorboxLinks(value, locale = 'en') {
   if (!match || ['embed', 'login', 'signup', 'dashboard', 'org_admin', 'nonprofit-blog', 'plans', 'privacy', 'terms'].includes(match[1])) return null;
   const language = locale === 'de' ? 'de' : 'en';
   return {
+    campaignId: match[1],
     campaign: `https://donorbox.org/${match[1]}?language=${language}`,
     embed: `https://donorbox.org/embed/${match[1]}?language=${language}`,
     language,
