@@ -103,6 +103,11 @@ try {
   assert(typeof site.phone === 'string' && /^[+0-9 ()/.-]*$/.test(site.phone), 'Telefonnummer ist ungültig.');
   https(site.mapsUrl, 'Google Maps');
   https(site.donationUrl, 'Spendenlink', true);
+  const donations = await readOptional('donations.json');
+  if (donations) {
+    const { validateDonations } = await import('../apps/web/src/ministry/donations-model.mjs');
+    validateDonations(donations);
+  }
   assert(Array.isArray(site.socialLinks), 'Social-Media-Liste fehlt.');
   for (const social of site.socialLinks) { nonempty(social.name, 'Social-Media-Name'); https(social.url, 'Social-Media-Link'); }
   const assets = await read('assets.json');

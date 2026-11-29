@@ -10,8 +10,8 @@
     },
     "spenden": {
       "title": "Donations",
-      "body": "Confirmed donation options and information about how funds are used will be added here.",
-      "pending": true
+      "body": "To donate by bank transfer, please use the following bank details.",
+      "pending": false
     },
     "praktische-unterstuetzung": {
       "title": "Practical support",

@@ -10,6 +10,7 @@ import ContactForm from './ContactForm';
 import DocumentPreview from './DocumentPreview';
 import ContentImage from './ContentImage';
 import ContentVideo from './ContentVideo';
+import DonationPanel from './DonationPanel';
 
 const markdownComponents = { img: ContentImage };
 
@@ -72,7 +73,7 @@ function PageSection({ section, pageId }) {
       {section.kind === 'address' && <address className="address-block" dir="ltr"><MapPin size={22} aria-hidden="true" /><div>{site.address.map((line) => <div key={line}>{line}</div>)}</div></address>}
       {section.kind === 'map' && <a href={site.mapsUrl} className="button button-secondary" target="_blank" rel="noopener noreferrer"><MapPin size={17} aria-hidden="true" />{t(ui.maps)}<ArrowUpRight size={17} aria-hidden="true" /></a>}
       {section.kind === 'social' && (site.socialLinks.length ? <div className="button-row">{site.socialLinks.map((social) => <a className="button button-secondary" key={social.url} href={social.url} target="_blank" rel="noopener noreferrer">{social.name}<ArrowUpRight size={16} aria-hidden="true" /></a>)}</div> : <p className="muted">{t(ui.socialPending)}</p>)}
-      {section.kind === 'donations' && (site.donationUrl ? <a className="button button-primary" href={site.donationUrl} target="_blank" rel="noopener noreferrer">{t(ui.donate)}<Heart size={16} aria-hidden="true" /></a> : <p className="muted">{t(ui.donatePending)}</p>)}
+      {section.kind === 'donations' && <DonationPanel />}
       {section.gallery.position === 'after' && <AdditionalImages gallery={section.gallery} />}
       {(section.videos || []).map(video => <ContentVideo key={video.id} video={video} />)}
     </div>

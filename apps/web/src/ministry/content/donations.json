@@ -1,0 +1,21 @@
+{
+  "donorboxCampaignUrl": "",
+  "formHeight": 1000,
+  "bankAccounts": [
+    {
+      "label": "",
+      "accountHolder": "Der Weg e.V.",
+      "bankName": "Kreissparkasse Halle",
+      "iban": "DE47 4805 1580 0000 7340 38",
+      "bic": "WELADED1HAW",
+      "reference": "Spende"
+    }
+  ],
+  "recipientNote": {
+    "de": "Spendenempfänger ist Der Weg e.V.",
+    "en": "Donations are received by Der Weg e.V.",
+    "el": "Δικαιούχος των δωρεών είναι ο σύλλογος Der Weg e.V.",
+    "ar": "الجهة المستفيدة من التبرعات هي جمعية Der Weg e.V."
+  },
+  "receiptNote": {}
+}

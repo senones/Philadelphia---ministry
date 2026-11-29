@@ -10,8 +10,8 @@
     },
     "spenden": {
       "title": "Spenden",
-      "body": "Hier werden die bestätigten Spendenmöglichkeiten und Informationen zur Verwendung der Mittel ergänzt.",
-      "pending": true
+      "body": "Für eine Spende per Banküberweisung nutzen Sie bitte die folgende Bankverbindung.",
+      "pending": false
     },
     "praktische-unterstuetzung": {
       "title": "Praktische Unterstützung",

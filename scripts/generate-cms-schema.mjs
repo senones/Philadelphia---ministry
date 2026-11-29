@@ -120,6 +120,25 @@ collections.push({
   ] }],
 });
 const assets = await read(`${content}assets.json`);
+collections.push({ name: 'donations', label: 'Spenden & Bankverbindungen', format: 'json', editor: { preview: false }, files: [{
+  name: 'donations', label: 'Spendenformular und Bankkonten', file: `${content}donations.json`,
+  fields: [
+    { ...url('donorboxCampaignUrl', 'Donorbox-Kampagnenlink', true),
+      pattern: ['^(https://(www\\.)?donorbox\\.org/(embed/)?[a-z0-9][a-z0-9_-]{0,149}/?(\\?[^\\s]*)?)?$', 'Bitte einen Donorbox-Kampagnenlink verwenden, z. B. https://donorbox.org/eure-kampagne.'],
+      hint: 'Den Link der eigenen Kampagne aus Donorbox kopieren. Ohne Kampagnenlink werden nur die Bankverbindungen angezeigt. Keine fremde Kampagne und keinen HTML-Code eintragen.',
+    },
+    field('formHeight', 'Formularhöhe', 'number', { default: 1000, value_type: 'int', min: 700, max: 1800, hint: 'Bei Bedarf die Höhe des eingebetteten Formulars anpassen. Donorbox passt sie zusätzlich automatisch an.' }),
+    translatedOptional('recipientNote', 'Hinweis zum Spendenempfänger', 'Hier kann erklärt werden, welche Organisation die Spenden für Philadelphia entgegennimmt. Nur bestätigte Angaben eintragen.'),
+    field('bankAccounts', 'Bankverbindungen', 'list', { default: [], required: false, collapsed: true, label_singular: 'Bankverbindung', summary: '{{fields.accountHolder}} · {{fields.bankName}}',
+      hint: 'Nur Konten hinzufügen, die der Spendenempfänger für die Veröffentlichung bestätigt hat. Die Angaben erscheinen in allen vier Sprachen.',
+      fields: [field('label', 'Bezeichnung', 'string', { required: false }), field('accountHolder', 'Kontoinhaber / Spendenempfänger'), field('bankName', 'Bankname'),
+        field('iban', 'IBAN', 'string', { hint: 'IBAN aus der bestätigten Bankverbindung übernehmen. Leerzeichen sind erlaubt. Die Prüfziffer wird beim Bauen der Website geprüft.' }),
+        field('bic', 'BIC / SWIFT', 'string', { required: false }), field('reference', 'Verwendungszweck', 'string', { required: false }),
+      ],
+    }),
+    translatedOptional('receiptNote', 'Hinweis zu Spendenbestätigungen', 'Nur veröffentlichen, wenn der Empfänger den genauen Text bestätigt hat. Das Formular erstellt keine automatische Aussage zur steuerlichen Absetzbarkeit.'),
+  ],
+}] });
 const imageLabels = { logo: 'Logo', hero: 'Großes Bild auf der Startseite', bayt: 'Haus Philadelphia', camp: 'Camps', language: 'Sprachkurse', missionLetter: 'Missionsbrief „Komm und sieh!“' };
 collections.push({ name: 'images', label: 'Feste Website-Bilder', format: 'json', editor: { preview: false }, files: [
   { name: 'assets', label: 'Bilder der Website', file: `${content}assets.json`, fields: Object.keys(assets).map(key => image(key, imageLabels[key], true)) },

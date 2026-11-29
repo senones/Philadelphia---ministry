@@ -4,7 +4,7 @@ export function orderedSections(fixed, extra = []) {
   const at = anchor => extra.filter(section => (ids.has(section.after) ? section.after : '') === anchor);
   return [...at(''), ...fixed.flatMap(section => [section, ...at(section.id)])];
 }
-export function buildContent({ structure, translations, labels, settings, media, documentData, galleries = {}, videoData = {} }) {
+export function buildContent({ structure, translations, labels, settings, media, documentData, donationData = {}, galleries = {}, videoData = {} }) {
   const locales = structure.languages.map(language => language.code);
   const translated = getValue => Object.fromEntries(locales.map(locale => [locale, getValue(locale)]));
   const allPages = structure.pages.map(page => {
@@ -60,6 +60,7 @@ export function buildContent({ structure, translations, labels, settings, media,
     ui: Object.fromEntries(Object.keys(labels.de).filter(key => key !== 'syncTranslations').map(key => [key, translated(locale => labels[locale][key])])),
     site: { ...settings, email: settings.email ?? '', phone: settings.phone ?? '', donationUrl: settings.donationUrl ?? '', socialLinks: settings.socialLinks ?? [] },
     assets: media,
+    donations: donationData,
     documents: {
       ...documentData,
       // The mission letter and its home-page image share the same image field.

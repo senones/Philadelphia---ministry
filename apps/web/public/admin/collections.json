@@ -1298,7 +1298,7 @@
         },
         {
           "name": "bayt_de",
-          "label": "Haus Philadelphia",
+          "label": "Philadelphia Bayt",
           "file": "apps/web/src/ministry/content/pages/bayt.de.json",
           "preview_path": "de/philadelphia-bayt",
           "fields": [
@@ -5619,7 +5619,7 @@
         },
         {
           "name": "bayt_en",
-          "label": "Haus Philadelphia",
+          "label": "Philadelphia Bayt",
           "file": "apps/web/src/ministry/content/pages/bayt.en.json",
           "preview_path": "en/philadelphia-bayt",
           "fields": [
@@ -9940,7 +9940,7 @@
         },
         {
           "name": "bayt_el",
-          "label": "Haus Philadelphia",
+          "label": "Philadelphia Bayt",
           "file": "apps/web/src/ministry/content/pages/bayt.el.json",
           "preview_path": "el/philadelphia-bayt",
           "fields": [
@@ -14261,7 +14261,7 @@
         },
         {
           "name": "bayt_ar",
-          "label": "Haus Philadelphia",
+          "label": "Philadelphia Bayt",
           "file": "apps/web/src/ministry/content/pages/bayt.ar.json",
           "preview_path": "ar/philadelphia-bayt",
           "fields": [
@@ -17396,6 +17396,179 @@
       ]
     },
     {
+      "name": "donations",
+      "label": "Spenden & Bankverbindungen",
+      "format": "json",
+      "editor": {
+        "preview": false
+      },
+      "files": [
+        {
+          "name": "donations",
+          "label": "Spendenformular und Bankkonten",
+          "file": "apps/web/src/ministry/content/donations.json",
+          "fields": [
+            {
+              "name": "donorboxCampaignUrl",
+              "label": "Donorbox-Kampagnenlink",
+              "widget": "string",
+              "required": false,
+              "pattern": [
+                "^(https://(www\\.)?donorbox\\.org/(embed/)?[a-z0-9][a-z0-9_-]{0,149}/?(\\?[^\\s]*)?)?$",
+                "Bitte einen Donorbox-Kampagnenlink verwenden, z. B. https://donorbox.org/eure-kampagne."
+              ],
+              "hint": "Den Link der eigenen Kampagne aus Donorbox kopieren. Ohne Kampagnenlink werden nur die Bankverbindungen angezeigt. Keine fremde Kampagne und keinen HTML-Code eintragen."
+            },
+            {
+              "name": "formHeight",
+              "label": "Formularhöhe",
+              "widget": "number",
+              "default": 1000,
+              "value_type": "int",
+              "min": 700,
+              "max": 1800,
+              "hint": "Bei Bedarf die Höhe des eingebetteten Formulars anpassen. Donorbox passt sie zusätzlich automatisch an."
+            },
+            {
+              "name": "recipientNote",
+              "label": "Hinweis zum Spendenempfänger",
+              "widget": "object",
+              "collapsed": true,
+              "required": false,
+              "hint": "Hier kann erklärt werden, welche Organisation die Spenden für Philadelphia entgegennimmt. Nur bestätigte Angaben eintragen.",
+              "default": {
+                "de": "",
+                "en": "",
+                "el": "",
+                "ar": ""
+              },
+              "fields": [
+                {
+                  "name": "de",
+                  "label": "Deutsch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "en",
+                  "label": "Englisch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "el",
+                  "label": "Griechisch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "ar",
+                  "label": "Arabisch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                }
+              ]
+            },
+            {
+              "name": "bankAccounts",
+              "label": "Bankverbindungen",
+              "widget": "list",
+              "default": [],
+              "required": false,
+              "collapsed": true,
+              "label_singular": "Bankverbindung",
+              "summary": "{{fields.accountHolder}} · {{fields.bankName}}",
+              "hint": "Nur Konten hinzufügen, die der Spendenempfänger für die Veröffentlichung bestätigt hat. Die Angaben erscheinen in allen vier Sprachen.",
+              "fields": [
+                {
+                  "name": "label",
+                  "label": "Bezeichnung",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "accountHolder",
+                  "label": "Kontoinhaber / Spendenempfänger",
+                  "widget": "string"
+                },
+                {
+                  "name": "bankName",
+                  "label": "Bankname",
+                  "widget": "string"
+                },
+                {
+                  "name": "iban",
+                  "label": "IBAN",
+                  "widget": "string",
+                  "hint": "IBAN aus der bestätigten Bankverbindung übernehmen. Leerzeichen sind erlaubt. Die Prüfziffer wird beim Bauen der Website geprüft."
+                },
+                {
+                  "name": "bic",
+                  "label": "BIC / SWIFT",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "name": "reference",
+                  "label": "Verwendungszweck",
+                  "widget": "string",
+                  "required": false
+                }
+              ]
+            },
+            {
+              "name": "receiptNote",
+              "label": "Hinweis zu Spendenbestätigungen",
+              "widget": "object",
+              "collapsed": true,
+              "required": false,
+              "hint": "Nur veröffentlichen, wenn der Empfänger den genauen Text bestätigt hat. Das Formular erstellt keine automatische Aussage zur steuerlichen Absetzbarkeit.",
+              "default": {
+                "de": "",
+                "en": "",
+                "el": "",
+                "ar": ""
+              },
+              "fields": [
+                {
+                  "name": "de",
+                  "label": "Deutsch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "en",
+                  "label": "Englisch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "el",
+                  "label": "Griechisch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "ar",
+                  "label": "Arabisch",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "images",
       "label": "Feste Website-Bilder",
       "format": "json",
@@ -20256,7 +20429,7 @@
         },
         {
           "name": "gallery_bayt",
-          "label": "Haus Philadelphia",
+          "label": "Philadelphia Bayt",
           "file": "apps/web/src/ministry/content/galleries/bayt.json",
           "preview_path": "de/philadelphia-bayt",
           "fields": [
@@ -26015,7 +26188,7 @@
         },
         {
           "name": "videos_bayt",
-          "label": "Haus Philadelphia",
+          "label": "Philadelphia Bayt",
           "file": "apps/web/src/ministry/content/videos/bayt.json",
           "preview_path": "de/philadelphia-bayt",
           "fields": [
